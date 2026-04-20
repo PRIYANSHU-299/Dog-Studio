@@ -1,0 +1,271 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: ' Helvetica neue ';
+}
+
+html,
+body,
+#root {
+  background-color: black;
+  width: 100%;
+  color: antiquewhite;
+}
+
+main {
+  position: relative;
+}
+
+section {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+
+#canvas-elem::after{
+  content: "";  /* if you dont give content it will not render */
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  background-image: url(/background-xl.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+#section-1 {
+
+  --gap: 2.7rem;
+  /* Root variable (var)*/
+
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2.7rem;
+    padding-top: 3.4rem;
+
+    .nav-elem:nth-child(2) {
+      i {
+        color: red;
+      }
+    }
+
+    svg {
+      width: 100%;
+      max-width: 5rem;
+      height: 100%;
+    }
+  }
+
+  .middle {
+    display: flex;
+    gap: var(--gap);
+
+
+    .left,
+    .right {
+      width: 50%;
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      justify-content: end;
+      padding-block: 6rem;
+      /* Vertical Padding */
+    }
+
+    h1 {
+      font-size: 5.5rem;
+      line-height: 0.8;
+      text-align: right;
+    }
+  }
+
+  .bottom {
+    display: flex;
+    gap: var(--gap);
+
+    .left,
+    .right {
+      width: 50%;
+    }
+
+    .right {
+      p {
+        font-weight: 200;
+        line-height: 1.5;
+      }
+    }
+  }
+
+  .firstline {
+    width: 45rem;
+    height: 1px;
+    background-color: rgba(255, 0, 0, 0.41);
+    position: absolute;
+    transform: rotate(44deg) translate(0, -11rem);
+    left: -7%;
+  }
+
+  .secondline {
+    width: 10rem;
+    height: 1px;
+    background-color: rgba(255, 0, 0, 0.611);
+    position: absolute;
+    transform: rotate(130deg);
+    top: 35%;
+    right: 12.3%;
+  }
+}
+
+#section-2 {
+  .titles {
+    display: flex;
+    flex-direction: column;
+    padding-left: 18rem;
+    padding-block: 10rem;
+    transition: all 0.3s linear;
+
+    .title {
+      display: flex;
+      gap: 4rem;
+      opacity: 0.3;
+      padding-block: 1rem;
+      cursor: pointer;
+
+      h1{
+        font-size: 5rem;
+        font-weight: 100;
+        line-height: 1;
+       
+      }
+
+      small{
+        margin-top: 0.6rem;
+        font-size: 0.5rem;
+      }
+    }
+
+    .title:hover{
+      opacity: 1;
+    }
+  }
+}
+
+main:has(#section-2 .title:hover) #canvas-elem::after{ /* has -> If main has the apropiate things in () then perform styling */
+  opacity: 0;
+}
+
+.images{
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  
+
+  img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover ;
+    position: absolute;
+    top:0;
+    left:0;
+    opacity: 0;
+    transition: all 0.3s linear;
+  }
+}
+
+main:has(#section-2 .title[ img-title="background-1"]:hover) .images #background-1 {
+  opacity: 1;
+  background-color: rgb(6, 6, 74, 0.662);
+}
+main:has(#section-2 .title[ img-title="background-2"]:hover) .images #background-2 {
+  opacity: 1;
+  background-color: rgba(8, 8, 92, 0.662);
+}
+main:has(#section-2 .title[ img-title="background-3"]:hover) .images #background-3 {
+  opacity: 1;
+  background-color: rgba(12, 12, 102, 0.662);
+}
+main:has(#section-2 .title[ img-title="background-4"]:hover) .images #background-4 {
+  opacity: 1;
+  background-color: rgb(6, 6, 74, 0.662);
+}
+main:has(#section-2 .title[ img-title="background-5"]:hover) .images #background-5 {
+  opacity: 1;
+  background-color: rgba(12, 12, 191, 0.736);
+}
+main:has(#section-2 .title[ img-title="background-6"]:hover) .images #background-6 {
+  opacity: 1;
+  background-color: rgba(12, 48, 98, 0.966);
+}
+main:has(#section-2 .title[ img-title="background-7"]:hover) .images #background-7 {
+  opacity: 1;
+  background-color: rgba(183, 11, 11, 0.785);
+}
+
+#section-3{
+  padding-top: 30rem;
+  padding-inline: 10rem;
+  position: relative;
+  z-index: 0;
+
+  .top .bottom{
+    display: flex;
+    width: 100%;
+    gap: 9rem;
+  }
+  .left,.right{
+    width: 50%;
+  }
+
+  .top .left{
+    padding-left: 3rem;
+
+    h3{
+      font-size: 2.5rem;
+      font-weight: 100;
+      opacity: 0.75;
+      
+    }
+  }
+}
+
+#section-4{
+  padding-inline: 10rem;
+  min-height: 50vh;
+
+.top , .bottom{
+    display: flex;
+    width: 100%;
+    gap: 4rem;
+  }
+  .left,.right{
+    width: 50%;
+    
+  }
+
+  .bottom , .right{
+    display: flex;
+    position: relative;
+    z-index: 100;
+
+    p{
+      opacity: 0.5;
+      font-weight: 200;
+      font-size: 0.6rem;
+      padding-left: 2rem;
+      padding-top: 2rem;
+      
+    }
+  }
+
+}
